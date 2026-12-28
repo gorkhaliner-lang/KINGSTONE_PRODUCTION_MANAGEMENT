@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+{% block title %}Dashboard | Kingstone{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Production Dashboard</h1>
+    <p>Select a factory department to enter or view production records.</p>
+</div>
+
+<div class="grid">
+    {% for key, dept in departments.items() %}
+    <div class="panel" style="border-top:4px solid #176b45;">
+        <h2>{{ dept.name }}</h2>
+        <p style="color:#718076; font-size:13px; margin-bottom:18px;">
+            Manage {{ dept.name }} entries and records.
+        </p>
+
+        <a class="btn" href="{{ url_for('department_page', department=key) }}">
+            Open Department
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="grid" style="margin-top:8px;">
+    <div class="panel">
+        <h2>Product Master</h2>
+        <p style="color:#718076; margin-bottom:16px;">Manage ECP and GEO product specifications.</p>
+        <a class="btn btn-blue" href="{{ url_for('product_master') }}">Open Product Master</a>
+    </div>
+
+
+    <div class="panel">
+        <h2>Dropdown Settings</h2>
+        <p style="color:#718076; margin-bottom:16px;">Add or remove dropdown options.</p>
+        <a class="btn btn-secondary" href="{{ url_for('dropdown_settings') }}">Manage Dropdowns</a>
+    </div>
+
+    <div class="panel">
+        <h2>Combined Excel Report</h2>
+        <p style="color:#718076; margin-bottom:16px;">Download department records for one selected date.</p>
+        <a class="btn" href="{{ url_for('report') }}">Open Reports</a>
+    </div>
+
+<div class="panel">
+    <h2>Factory Inventory</h2>
+    <p style="color:#718076; margin-bottom:16px;">
+        Manage Raw Material, Scrim Roll and Finished Stock.
+    </p>
+    <a class="btn" href="{{ url_for('inventory') }}">
+        Open Inventory
+    </a>
+</div>
+
+</div>
+
+{% endblock %}

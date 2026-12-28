@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | Kingstone{% endblock %}
+
+{% block content %}
+
+<div style="max-width:430px; margin:65px auto;">
+
+    <div class="panel" style="padding:35px;">
+
+        <div style="text-align:center; margin-bottom:28px;">
+            <h1 style="color:#176b45; font-size:27px;">KINGSTONE</h1>
+            <p style="color:#758078; margin-top:8px;">
+                Production Management System
+            </p>
+        </div>
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <div class="field">
+                <label>Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter username"
+                    required
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter password"
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <button type="submit" class="btn" style="width:100%; margin-top:12px;">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

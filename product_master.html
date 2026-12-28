@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+{% block title %}Product Master | Kingstone{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Product Master</h1>
+    <p>Maintain separate ECP and GEO product specifications.</p>
+</div>
+
+<div class="actions">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">← Dashboard</a>
+</div>
+
+{% for category, fields in product_fields.items() %}
+
+<div class="panel" style="margin-top:20px;">
+    <h2>{{ category|upper }} Product Specification</h2>
+
+    <form method="POST"
+          action="{{ url_for('save_product', category=category) }}">
+
+        <div class="grid">
+            {% for field in fields %}
+            <div class="field">
+                <label>{{ field }}</label>
+
+                {% if field == "Finish" %}
+                    <input type="text" name="{{ field }}" placeholder="Enter finish">
+                {% elif field == "Available Colors" or field == "Colours" %}
+                    <input type="text" name="{{ field }}" placeholder="Enter available colours">
+                {% elif field == "Product Name" %}
+                    <input type="text" name="{{ field }}" required>
+                {% else %}
+                    <input type="text" name="{{ field }}">
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <button type="submit" class="btn">Save {{ category|upper }} Product</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h2>Saved {{ category|upper }} Products</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    {% for field in fields %}
+                        {% if field != "Product Name" %}
+                            <th>{{ field }}</th>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for product in products.get(category, []) %}
+                <tr>
+                    {% for field in fields %}
+                        <td>{{ product.data.get(field, "") }}</td>
+                    {% endfor %}
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="{{ fields|length }}">No products saved yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endfor %}
+
+{% endblock %}

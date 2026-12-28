@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Kingstone Production Management{% endblock %}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f7f4;
+            color: #26352c;
+        }
+
+        .topbar {
+            background: #176b45;
+            color: white;
+            padding: 17px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .topbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 14px;
+        }
+
+        .topbar a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1450px;
+            width: 94%;
+            margin: 28px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 22px;
+        }
+
+        .page-heading h1 {
+            color: #176b45;
+            font-size: 26px;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: #68766c;
+            font-size: 14px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .panel h2 {
+            color: #176b45;
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #405247;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #d3ded6;
+            border-radius: 7px;
+            background: white;
+            color: #26352c;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #176b45;
+            box-shadow: 0 0 0 2px rgba(23,107,69,0.10);
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            border-radius: 7px;
+            padding: 11px 18px;
+            background: #176b45;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #105535;
+        }
+
+        .btn-secondary {
+            background: #53665a;
+        }
+
+        .btn-secondary:hover {
+            background: #3f5045;
+        }
+
+        .btn-danger {
+            background: #b83c3c;
+        }
+
+        .btn-danger:hover {
+            background: #922c2c;
+        }
+
+        .btn-blue {
+            background: #2865a6;
+        }
+
+        .btn-blue:hover {
+            background: #1e4f85;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .flash {
+            padding: 13px 16px;
+            border-radius: 7px;
+            margin-bottom: 14px;
+            font-size: 14px;
+        }
+
+        .flash.success {
+            background: #e1f3e7;
+            color: #176b45;
+        }
+
+        .flash.error {
+            background: #fde8e8;
+            color: #a52e2e;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th {
+            background: #176b45;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 11px;
+            border-bottom: 1px solid #e5ece7;
+            font-size: 13px;
+        }
+
+        tr:hover td {
+            background: #f6faf7;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 22px;
+            color: #78857c;
+            font-size: 12px;
+        }
+
+        @media(max-width: 900px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                padding: 15px;
+            }
+
+            .container {
+                width: 96%;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">KINGSTONE | Production Management</div>
+
+        {% if session.get("logged_in") %}
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('product_master') }}">Product Master</a>
+            <a href="{{ url_for('dropdown_settings') }}">Dropdown Settings</a>
+            <a href="{{ url_for('report') }}">Reports</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+        {% endif %}
+    </header>
+
+    <main class="container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <footer class="footer">
+        KINGSTONE Production Management System
+    </footer>
+
+</body>
+</html>

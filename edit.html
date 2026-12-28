@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+{% block title %}Edit Record | Kingstone{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Edit {{ details.name }}</h1>
+    <p>Update the record and save your changes.</p>
+</div>
+
+<div class="panel">
+    <form method="POST">
+
+        <div class="grid">
+
+            <div class="field">
+                <label>Entry Date</label>
+                <input type="date"
+                       name="entry_date"
+                       value="{{ record.entry_date }}"
+                       required>
+            </div>
+
+            <div class="field">
+                <label>Serial Number</label>
+                <input type="text"
+                       value="{{ record.serial_no }}"
+                       disabled>
+            </div>
+
+            {% for field, label, kind, default in details.fields %}
+            <div class="field">
+                <label>{{ label }}</label>
+
+                {% if kind.startswith("dropdown:") %}
+                    {% set category = kind.split(":")[1] %}
+                    <select name="{{ field }}">
+                        <option value="">Select {{ label }}</option>
+                        {% for option in options.get(category, []) %}
+                            <option value="{{ option }}"
+                                {% if record[field] == option %}selected{% endif %}>
+                                {{ option }}
+                            </option>
+                        {% endfor %}
+                        {% if record[field] and record[field] not in options.get(category, []) %}
+                            <option value="{{ record[field] }}" selected>
+                                {{ record[field] }}
+                            </option>
+                        {% endif %}
+                    </select>
+
+                {% elif kind == "number" %}
+                    <input type="number"
+                           step="any"
+                           name="{{ field }}"
+                           value="{{ record[field] if record[field] is not none else 0 }}">
+
+                {% else %}
+                    <input type="text"
+                           name="{{ field }}"
+                           value="{{ record[field] if record[field] is not none else '' }}">
+                {% endif %}
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">Update Record</button>
+
+            <a class="btn btn-secondary"
+               href="{{ url_for('records', department=department, section=section) }}">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

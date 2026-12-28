@@ -1,0 +1,249 @@
+
+{% extends "base.html" %}
+{% block title %}Inventory | Kingstone{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Factory Inventory</h1>
+    <p>Manage inventory items, stock inward, consumption and available balances.</p>
+</div>
+
+<div class="actions">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">← Dashboard</a>
+</div>
+
+<div class="panel" style="margin-top:20px;">
+    <h2>Add Inventory Item</h2>
+
+    <form method="POST" action="{{ url_for('inventory_add_item') }}">
+        <div class="grid">
+            <div class="field">
+                <label>Inventory Category</label>
+                <select name="category" required>
+                    <option value="">Select Category</option>
+                    {% for key, name in categories.items() %}
+                    <option value="{{ key }}">{{ name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Item Name</label>
+                <input name="item_name" required placeholder="Enter item name">
+            </div>
+
+            <div class="field">
+                <label>Item Code</label>
+                <input name="item_code" placeholder="Enter item code">
+            </div>
+
+            <div class="field">
+                <label>Brand</label>
+                <input name="brand" placeholder="Enter brand">
+            </div>
+
+            <div class="field">
+                <label>Grade</label>
+                <input name="grade" placeholder="Enter grade">
+            </div>
+
+            <div class="field">
+                <label>GSM</label>
+                <input type="number" step="any" name="gsm" value="0">
+            </div>
+
+            <div class="field">
+                <label>Size</label>
+                <input type="number" step="any" name="size" value="0">
+            </div>
+
+            <div class="field">
+                <label>Color</label>
+                <input name="color" placeholder="Enter color">
+            </div>
+
+            <div class="field">
+                <label>Supplier</label>
+                <input name="supplier" placeholder="Enter supplier">
+            </div>
+
+            <div class="field">
+                <label>UOM</label>
+                <input name="uom" placeholder="e.g. Kg, Meter, Nos">
+            </div>
+
+            <div class="field">
+                <label>Opening Stock</label>
+                <input type="number" step="any" name="opening_stock" value="0">
+            </div>
+            <div class="form-group">
+    <label>Opening Master Roll Stock</label>
+    <input type="number"
+           step="0.01"
+           name="opening_stock"
+           value="0"
+           required>
+</div>
+
+<div class="form-group">
+    <label>Opening Printed Roll Stock</label>
+    <input type="number"
+           step="0.01"
+           name="opening_stock_secondary"
+           value="0">
+</div>
+
+<div class="form-group">
+    <label>Opening Finished Roll / Packet Stock</label>
+    <input type="number"
+           step="0.01"
+           name="opening_stock_tertiary"
+           value="0">
+</div>
+
+            <div class="field">
+                <label>Secondary Opening Stock</label>
+                <input type="number" step="any" name="opening_stock_secondary" value="0">
+            </div>
+        </div>
+
+        <button type="submit" class="btn">Save Inventory Item</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h2>Record Stock Movement</h2>
+
+    <form method="POST" action="{{ url_for('inventory_add_movement') }}">
+        <div class="grid">
+            <div class="field">
+                <label>Date</label>
+                <input type="date" name="entry_date" value="{{ today }}" required>
+            </div>
+
+            <div class="field">
+                <label>Inventory Item</label>
+                <select name="item_id" required>
+                    <option value="">Select Item</option>
+                    {% for item in items %}
+                    <option value="{{ item.id }}">
+                        {{ categories[item.category] }} — {{ item.item_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Movement Type</label>
+                <select name="movement_type" required>
+                    <option value="">Select Movement</option>
+                    {% for movement in movement_types %}
+                    <option value="{{ movement[0] }}">{{ movement[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Stage</label>
+                <select name="stage">
+                    <option value="general">General</option>
+                    <option value="master">Master Roll</option>
+                    <option value="printed">Printed Roll</option>
+                    <option value="finished">Finished Packet</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Quantity</label>
+                <input type="number" step="any" name="quantity" value="0" required>
+            </div>
+
+            <div class="field">
+                <label>Secondary Quantity</label>
+                <input type="number" step="any" name="quantity_secondary" value="0">
+            </div>
+
+            <div class="field">
+                <label>Reference / Invoice No</label>
+                <input name="reference_no">
+            </div>
+
+            <div class="field">
+                <label>Remarks</label>
+                <input name="remarks">
+            </div>
+        </div>
+
+        <button type="submit" class="btn">Save Stock Movement</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h2>Current Inventory</h2>
+
+    <form method="GET" class="grid" style="align-items:end;">
+        <div class="field">
+            <label>Category Filter</label>
+            <select name="category">
+                <option value="">All Categories</option>
+                {% for key, name in categories.items() %}
+                <option value="{{ key }}" {% if selected_category == key %}selected{% endif %}>
+                    {{ name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="actions" style="margin:0 0 14px;">
+            <button class="btn" type="submit">Filter</button>
+            <a class="btn btn-secondary" href="{{ url_for('inventory') }}">Clear</a>
+        </div>
+        
+    </form>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Item Name</th>
+                    <th>Code</th>
+                    <th>UOM</th>
+                    <th>Calculated Balance</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in stock_rows %}
+                <tr>
+                    <td>{{ categories[row.item.category] }}</td>
+                    <td>{{ row.item.item_name }}</td>
+                    <td>{{ row.item.item_code or "" }}</td>
+                    <td>{{ row.item.uom or "" }}</td>
+                    <td>
+                        {% if row.stock is mapping %}
+                            Master: {{ row.stock.master }}<br>
+                            Printed: {{ row.stock.printed }}<br>
+                            Finished: {{ row.stock.finished }}
+                        {% else %}
+                            {{ row.stock }}
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align:center;">No inventory items found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+<a href="{{ url_for('inventory_history') }}"
+   style="background:#145c3b; color:white; padding:11px 18px; border-radius:7px; text-decoration:none;">
+    View Movement History
+</a>
+
+</div>
+
+{% endblock %}

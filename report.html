@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+{% block title %}Combined Report | Kingstone{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Combined Excel Report</h1>
+    <p>Select one date to download the department records in an Excel workbook.</p>
+</div>
+
+<div class="panel" style="max-width:650px;">
+    <h2>Download Report</h2>
+
+    <form method="POST" action="{{ url_for('report') }}">
+
+        <div class="field">
+            <label>Select Report Date</label>
+            <input type="date" name="entry_date" value="{{ today }}" required>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">
+                Download Combined Excel
+            </button>
+
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </form>
+</div>
+
+<div class="panel">
+    <h2>Included Sections</h2>
+    <ul style="padding-left:22px; line-height:2; color:#53665a;">
+        <li>Coating Line - Production and Consumption</li>
+        <li>Tape Line - Production and Consumption</li>
+        <li>Printing Line - Production and Consumption</li>
+        <li>Weaving Line - Production and Consumption</li>
+        <li>Factory Inward</li>
+        <li>Rewinding - Production and Consumption</li>
+        <li>Factory Outward</li>
+    </ul>
+</div>
+
+{% endblock %}

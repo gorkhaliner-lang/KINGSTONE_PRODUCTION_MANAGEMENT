@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+{% block title %}Dropdown Settings | Kingstone{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Dropdown Settings</h1>
+    <p>Add or remove options used in department forms.</p>
+</div>
+
+<div class="panel">
+    <h2>Add New Dropdown Option</h2>
+
+    <form method="POST" class="grid">
+
+        <div class="field">
+            <label>Select Category</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                {% for key, label in categories.items() %}
+                    <option value="{{ key }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Option Name</label>
+            <input type="text"
+                   name="option_value"
+                   placeholder="Enter new option"
+                   required>
+        </div>
+
+        <div class="actions" style="align-items:end;">
+            <button type="submit" class="btn">Add Option</button>
+        </div>
+
+    </form>
+</div>
+
+{% for key, label in categories.items() %}
+<div class="panel">
+    <h2>{{ label }}</h2>
+
+    <div class="table-wrap">
+        <table style="min-width:400px;">
+            <thead>
+                <tr>
+                    <th>Option Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for option in options.get(key, []) %}
+                <tr>
+                    <td>{{ option }}</td>
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('dropdown_delete') }}"
+                              onsubmit="return confirm('Delete this dropdown option?');">
+
+                            <input type="hidden" name="category" value="{{ key }}">
+                            <input type="hidden" name="option_value" value="{{ option }}">
+
+                            <button type="submit" class="btn btn-danger">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="2">No options added yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}
